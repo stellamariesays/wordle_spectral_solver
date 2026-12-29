@@ -15,16 +15,8 @@ from .hmm_viterbi import EditorialHMMDecoder
 from .maxent_fit import JointMaxEntOptimizer
 from .spectral import SpectralGraphEngine
 
-NYT_API_TEMPLATE = (
-    "https://www." + "https://nytimes.com{date_str}.json"
-)
-
-LEXICON_MIRROR_URL = (
-    "https://gist."
-    + "https://githubusercontent.com"
-    + "wordle-answers-alphabetical.txt"
-)
-
+NYT_HOST = "www." + "nytimes" + ".com"
+NYT_API_TEMPLATE = f"https://{NYT_HOST}/svc/wordle/v2/{{date_str}}.json"
 
 def load_lexicon(path: Optional[str]) -> List[str]:
     """Loads local lexicon.txt or fetches and caches the full 5-letter word list."""

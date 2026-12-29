@@ -1,17 +1,69 @@
 {
   "last_updated": "2026-12-29",
   "target_puzzle": 2020,
-  "locked_opener": "ROAST",
+  "locked_opener": "TRACE",
   "recent_anchors": [
-    { "puzzle": 2018, "date": "2026-12-28", "answer": "SLEET" },
-    { "puzzle": 2019, "date": "2026-12-29", "answer": "IMPLY" }
+    {
+      "puzzle": 2018,
+      "date": "2026-12-28",
+      "answer": "SLEET"
+    },
+    {
+      "puzzle": 2019,
+      "date": "2026-12-29",
+      "answer": "IMPLY"
+    }
   ],
   "fitted_params": {
-    "beta_1_hmm": 1.168,
-    "beta_2_spec": 1.372,
-    "beta_3_recency": 1.219,
-    "tau_0_baseline": 1.064,
-    "tau_1_streak": 0.368,
-    "gamma_renyi": 0.012
-  }
+    "beta_1_hmm": 0.0,
+    "beta_2_spec": 0.0,
+    "beta_3_recency": 0.1699,
+    "tau_0_baseline": 0.05,
+    "tau_1_streak": 0.05,
+    "gamma_renyi": 0.012,
+    "laplace_se": [
+      22.9124,
+      295.2353,
+      1.2305,
+      840.9816,
+      452.8378
+    ]
+  },
+  "latest_ranking": [
+    {
+      "opener": "TRACE",
+      "p_solve_2": 0.7569942745029924,
+      "exp_renyi_h2": 0.7471053533330324,
+      "worst_bucket": 6,
+      "v_robust": 0.748029010262996
+    },
+    {
+      "opener": "TARPS",
+      "p_solve_2": 0.7106525987251631,
+      "exp_renyi_h2": 0.8565895156696597,
+      "worst_bucket": 4,
+      "v_robust": 0.7003735245371272
+    },
+    {
+      "opener": "ROAST",
+      "p_solve_2": 0.6844455126103428,
+      "exp_renyi_h2": 0.9452578519367687,
+      "worst_bucket": 5,
+      "v_robust": 0.6731024183871016
+    },
+    {
+      "opener": "SLATE",
+      "p_solve_2": 0.6729663042563085,
+      "exp_renyi_h2": 0.9840609406499145,
+      "worst_bucket": 5,
+      "v_robust": 0.6611575729685095
+    },
+    {
+      "opener": "LIGHT",
+      "p_solve_2": 0.5591904894713207,
+      "exp_renyi_h2": 1.3985530530616328,
+      "worst_bucket": 6,
+      "v_robust": 0.542407852834581
+    }
+  ]
 }

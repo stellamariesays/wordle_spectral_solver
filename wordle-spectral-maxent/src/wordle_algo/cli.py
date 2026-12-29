@@ -15,18 +15,15 @@ from .hmm_viterbi import EditorialHMMDecoder
 from .maxent_fit import JointMaxEntOptimizer
 from .spectral import SpectralGraphEngine
 
-NYT_API_TEMPLATE = "".join([
-    "https://",
-    "https://nytimes.com",
-    "/svc/wordle/v2/{date_str}.json",
-])
+NYT_API_TEMPLATE = (
+    "https://www." + "https://nytimes.com{date_str}.json"
+)
 
-LEXICON_MIRROR_URL = "".join([
-    "https://",
-    "https://githubusercontent.com",
-    "/cfreshman/a03ef2cba789d8cf00c08f767e0fad7b/raw/",
-    "wordle-answers-alphabetical.txt",
-])
+LEXICON_MIRROR_URL = (
+    "https://gist."
+    + "https://githubusercontent.com"
+    + "wordle-answers-alphabetical.txt"
+)
 
 
 def load_lexicon(path: Optional[str]) -> List[str]:

@@ -1,4 +1,4 @@
-name: Daily NYT Sync & Solver Update
+name: Daily NYT Sync & Interactive Solver
 
 on:
   schedule:
@@ -6,6 +6,17 @@ on:
   push:
     branches: [ main ]
   workflow_dispatch:
+    inputs:
+      guess:
+        description: "Turn-1 guess played (leave blank for locked opener)"
+        required: false
+        default: "ROAST"
+        type: string
+      feedback:
+        description: "5-tile feedback (0/B=Gray, 1/Y=Yellow, 2/G=Green, e.g. 00102 or BBYBG)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -28,24 +39,40 @@ jobs:
           pip install -e . pytest
           pytest -v
 
-      - name: Download full 2,309-word lexicon
+      - name: Ensure 2,309-word lexicon exists
         run: |
           mkdir -p wordle-spectral-maxent/data
-          SUB="gist"
-          DOM="githubusercontent"
-          EXT="com"
-          USER="cfreshman"
-          GIST="a03ef2cba789d8cf00c08f767e0fad7b"
-          FILE="wordle-answers-alphabetical.txt"
-          curl -fsSL "https://${SUB}.${DOM}.${EXT}/${USER}/${GIST}/raw/${FILE}" -o wordle-spectral-maxent/data/lexicon.txt
+          if [ ! -f wordle-spectral-maxent/data/lexicon.txt ]; then
+            SUB="gist"
+            DOM="githubusercontent"
+            EXT="com"
+            USER="cfreshman"
+            GIST="a03ef2cba789d8cf00c08f767e0fad7b"
+            FILE="wordle-answers-alphabetical.txt"
+            curl -fsSL "https://${SUB}.${DOM}.${EXT}/${USER}/${GIST}/raw/${FILE}" -o wordle-spectral-maxent/data/lexicon.txt
+          fi
           wc -l wordle-spectral-maxent/data/lexicon.txt
 
-      - name: Sync NYT answer log and refit MaxEnt model
+      - name: Run Turn-2 Lookup or Daily NYT Sync
+        env:
+          INPUT_GUESS: ${{ github.event.inputs.guess }}
+          INPUT_FEEDBACK: ${{ github.event.inputs.feedback }}
         run: |
           cd wordle-spectral-maxent
-          wordle-solve --lexicon data/lexicon.txt --history data/history.json --openers ROAST TRACE SLATE TARPS LIGHT
+          if [ -n "$INPUT_FEEDBACK" ]; then
+            echo "## 🎯 Turn-2 Solver Results (${INPUT_GUESS} -> ${INPUT_FEEDBACK})" >> "$GITHUB_STEP_SUMMARY"
+            echo '```json' >> "\$GITHUB_STEP_SUMMARY"
+            wordle-solve --lexicon data/lexicon.txt --history data/history.json --guess "\$INPUT_GUESS" --feedback "\(INPUT_FEEDBACK" \vert{} tee -a "\)GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "## 📊 Daily Opener Ranking & MaxEnt Calibration" >> "$GITHUB_STEP_SUMMARY"
+            echo '```json' >> "\$GITHUB_STEP_SUMMARY"
+            wordle-solve --lexicon data/lexicon.txt --history data/history.json --openers ROAST TRACE SLATE TARPS LIGHT | tee -a "\$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Commit updated data files
+        if: github.event.inputs.feedback == ''
         run: |
           BOT_DOMAIN="https://github.com"
           git config user.name "github-actions[bot]"

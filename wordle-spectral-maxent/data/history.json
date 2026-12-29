@@ -1,8 +1,453 @@
 {
   "last_updated": "2026-12-29",
   "target_puzzle": 2020,
-  "locked_opener": "TRACE",
+  "locked_opener": "ROAST",
   "recent_anchors": [
+    {
+      "puzzle": 1929,
+      "date": "2026-09-30",
+      "answer": "RIVER"
+    },
+    {
+      "puzzle": 1930,
+      "date": "2026-10-01",
+      "answer": "RITZY"
+    },
+    {
+      "puzzle": 1931,
+      "date": "2026-10-02",
+      "answer": "USURY"
+    },
+    {
+      "puzzle": 1932,
+      "date": "2026-10-03",
+      "answer": "PEEVE"
+    },
+    {
+      "puzzle": 1933,
+      "date": "2026-10-04",
+      "answer": "SHACK"
+    },
+    {
+      "puzzle": 1934,
+      "date": "2026-10-05",
+      "answer": "MOCHA"
+    },
+    {
+      "puzzle": 1935,
+      "date": "2026-10-06",
+      "answer": "DIMLY"
+    },
+    {
+      "puzzle": 1936,
+      "date": "2026-10-07",
+      "answer": "PROVE"
+    },
+    {
+      "puzzle": 1937,
+      "date": "2026-10-08",
+      "answer": "STREW"
+    },
+    {
+      "puzzle": 1938,
+      "date": "2026-10-09",
+      "answer": "MAJOR"
+    },
+    {
+      "puzzle": 1939,
+      "date": "2026-10-10",
+      "answer": "BUMPY"
+    },
+    {
+      "puzzle": 1940,
+      "date": "2026-10-11",
+      "answer": "UNCAP"
+    },
+    {
+      "puzzle": 1941,
+      "date": "2026-10-12",
+      "answer": "YODEL"
+    },
+    {
+      "puzzle": 1942,
+      "date": "2026-10-13",
+      "answer": "WIDER"
+    },
+    {
+      "puzzle": 1943,
+      "date": "2026-10-14",
+      "answer": "PSYCH"
+    },
+    {
+      "puzzle": 1944,
+      "date": "2026-10-15",
+      "answer": "DUNCE"
+    },
+    {
+      "puzzle": 1945,
+      "date": "2026-10-16",
+      "answer": "SHADY"
+    },
+    {
+      "puzzle": 1946,
+      "date": "2026-10-17",
+      "answer": "GAFFE"
+    },
+    {
+      "puzzle": 1947,
+      "date": "2026-10-18",
+      "answer": "ADORN"
+    },
+    {
+      "puzzle": 1948,
+      "date": "2026-10-19",
+      "answer": "STINK"
+    },
+    {
+      "puzzle": 1949,
+      "date": "2026-10-20",
+      "answer": "WREST"
+    },
+    {
+      "puzzle": 1950,
+      "date": "2026-10-21",
+      "answer": "PENNY"
+    },
+    {
+      "puzzle": 1951,
+      "date": "2026-10-22",
+      "answer": "RESET"
+    },
+    {
+      "puzzle": 1952,
+      "date": "2026-10-23",
+      "answer": "TRILL"
+    },
+    {
+      "puzzle": 1953,
+      "date": "2026-10-24",
+      "answer": "HOLEY"
+    },
+    {
+      "puzzle": 1954,
+      "date": "2026-10-25",
+      "answer": "DRESS"
+    },
+    {
+      "puzzle": 1955,
+      "date": "2026-10-26",
+      "answer": "GEEKY"
+    },
+    {
+      "puzzle": 1956,
+      "date": "2026-10-27",
+      "answer": "BINGO"
+    },
+    {
+      "puzzle": 1957,
+      "date": "2026-10-28",
+      "answer": "GRIST"
+    },
+    {
+      "puzzle": 1958,
+      "date": "2026-10-29",
+      "answer": "MOTOR"
+    },
+    {
+      "puzzle": 1959,
+      "date": "2026-10-30",
+      "answer": "SLIDE"
+    },
+    {
+      "puzzle": 1960,
+      "date": "2026-10-31",
+      "answer": "YAHOO"
+    },
+    {
+      "puzzle": 1961,
+      "date": "2026-11-01",
+      "answer": "VIPER"
+    },
+    {
+      "puzzle": 1962,
+      "date": "2026-11-02",
+      "answer": "SCOOT"
+    },
+    {
+      "puzzle": 1963,
+      "date": "2026-11-03",
+      "answer": "POUCH"
+    },
+    {
+      "puzzle": 1964,
+      "date": "2026-11-04",
+      "answer": "NUTTY"
+    },
+    {
+      "puzzle": 1965,
+      "date": "2026-11-05",
+      "answer": "PARCH"
+    },
+    {
+      "puzzle": 1966,
+      "date": "2026-11-06",
+      "answer": "DRECK"
+    },
+    {
+      "puzzle": 1967,
+      "date": "2026-11-07",
+      "answer": "PRATE"
+    },
+    {
+      "puzzle": 1968,
+      "date": "2026-11-08",
+      "answer": "FIRST"
+    },
+    {
+      "puzzle": 1969,
+      "date": "2026-11-09",
+      "answer": "LOAMY"
+    },
+    {
+      "puzzle": 1970,
+      "date": "2026-11-10",
+      "answer": "TRUCE"
+    },
+    {
+      "puzzle": 1971,
+      "date": "2026-11-11",
+      "answer": "BLESS"
+    },
+    {
+      "puzzle": 1972,
+      "date": "2026-11-12",
+      "answer": "KARAT"
+    },
+    {
+      "puzzle": 1973,
+      "date": "2026-11-13",
+      "answer": "MOXIE"
+    },
+    {
+      "puzzle": 1974,
+      "date": "2026-11-14",
+      "answer": "RANDY"
+    },
+    {
+      "puzzle": 1975,
+      "date": "2026-11-15",
+      "answer": "SNARK"
+    },
+    {
+      "puzzle": 1976,
+      "date": "2026-11-16",
+      "answer": "DRAWL"
+    },
+    {
+      "puzzle": 1977,
+      "date": "2026-11-17",
+      "answer": "ROAST"
+    },
+    {
+      "puzzle": 1978,
+      "date": "2026-11-18",
+      "answer": "BLURT"
+    },
+    {
+      "puzzle": 1979,
+      "date": "2026-11-19",
+      "answer": "CLOUT"
+    },
+    {
+      "puzzle": 1980,
+      "date": "2026-11-20",
+      "answer": "AROSE"
+    },
+    {
+      "puzzle": 1981,
+      "date": "2026-11-21",
+      "answer": "STENT"
+    },
+    {
+      "puzzle": 1982,
+      "date": "2026-11-22",
+      "answer": "UPEND"
+    },
+    {
+      "puzzle": 1983,
+      "date": "2026-11-23",
+      "answer": "FILTH"
+    },
+    {
+      "puzzle": 1984,
+      "date": "2026-11-24",
+      "answer": "SNEER"
+    },
+    {
+      "puzzle": 1985,
+      "date": "2026-11-25",
+      "answer": "SPICY"
+    },
+    {
+      "puzzle": 1986,
+      "date": "2026-11-26",
+      "answer": "TENSE"
+    },
+    {
+      "puzzle": 1987,
+      "date": "2026-11-27",
+      "answer": "SHEAF"
+    },
+    {
+      "puzzle": 1988,
+      "date": "2026-11-28",
+      "answer": "WOOZY"
+    },
+    {
+      "puzzle": 1989,
+      "date": "2026-11-29",
+      "answer": "PEONY"
+    },
+    {
+      "puzzle": 1990,
+      "date": "2026-11-30",
+      "answer": "WORTH"
+    },
+    {
+      "puzzle": 1991,
+      "date": "2026-12-01",
+      "answer": "SAUCE"
+    },
+    {
+      "puzzle": 1992,
+      "date": "2026-12-02",
+      "answer": "DORKY"
+    },
+    {
+      "puzzle": 1993,
+      "date": "2026-12-03",
+      "answer": "RADAR"
+    },
+    {
+      "puzzle": 1994,
+      "date": "2026-12-04",
+      "answer": "FIGHT"
+    },
+    {
+      "puzzle": 1995,
+      "date": "2026-12-05",
+      "answer": "CRESS"
+    },
+    {
+      "puzzle": 1996,
+      "date": "2026-12-06",
+      "answer": "RALLY"
+    },
+    {
+      "puzzle": 1997,
+      "date": "2026-12-07",
+      "answer": "DIODE"
+    },
+    {
+      "puzzle": 1998,
+      "date": "2026-12-08",
+      "answer": "SMOKY"
+    },
+    {
+      "puzzle": 1999,
+      "date": "2026-12-09",
+      "answer": "QUIET"
+    },
+    {
+      "puzzle": 2000,
+      "date": "2026-12-10",
+      "answer": "SAPPY"
+    },
+    {
+      "puzzle": 2001,
+      "date": "2026-12-11",
+      "answer": "ZILCH"
+    },
+    {
+      "puzzle": 2002,
+      "date": "2026-12-12",
+      "answer": "AGAVE"
+    },
+    {
+      "puzzle": 2003,
+      "date": "2026-12-13",
+      "answer": "REMAP"
+    },
+    {
+      "puzzle": 2004,
+      "date": "2026-12-14",
+      "answer": "VISTA"
+    },
+    {
+      "puzzle": 2005,
+      "date": "2026-12-15",
+      "answer": "AFIRE"
+    },
+    {
+      "puzzle": 2006,
+      "date": "2026-12-16",
+      "answer": "LAYUP"
+    },
+    {
+      "puzzle": 2007,
+      "date": "2026-12-17",
+      "answer": "VROOM"
+    },
+    {
+      "puzzle": 2008,
+      "date": "2026-12-18",
+      "answer": "TREAD"
+    },
+    {
+      "puzzle": 2009,
+      "date": "2026-12-19",
+      "answer": "STUCK"
+    },
+    {
+      "puzzle": 2010,
+      "date": "2026-12-20",
+      "answer": "NEXUS"
+    },
+    {
+      "puzzle": 2011,
+      "date": "2026-12-21",
+      "answer": "FLUSH"
+    },
+    {
+      "puzzle": 2012,
+      "date": "2026-12-22",
+      "answer": "DOZEN"
+    },
+    {
+      "puzzle": 2013,
+      "date": "2026-12-23",
+      "answer": "HEDGE"
+    },
+    {
+      "puzzle": 2014,
+      "date": "2026-12-24",
+      "answer": "ABODE"
+    },
+    {
+      "puzzle": 2015,
+      "date": "2026-12-25",
+      "answer": "SWIFT"
+    },
+    {
+      "puzzle": 2016,
+      "date": "2026-12-26",
+      "answer": "REACT"
+    },
+    {
+      "puzzle": 2017,
+      "date": "2026-12-27",
+      "answer": "GUILT"
+    },
     {
       "puzzle": 2018,
       "date": "2026-12-28",
@@ -15,56 +460,56 @@
     }
   ],
   "fitted_params": {
-    "beta_1_hmm": 0.0,
-    "beta_2_spec": 0.0638,
-    "beta_3_recency": 0.0149,
+    "beta_1_hmm": 0.7242,
+    "beta_2_spec": 0.06,
+    "beta_3_recency": 3.7788,
     "tau_0_baseline": 0.05,
     "tau_1_streak": 0.05,
     "gamma_renyi": 0.012,
     "laplace_se": [
-      0.455,
-      0.2427,
-      0.3679,
+      0.3077,
+      0.1409,
+      5.4591,
       10.0,
       10.0
     ]
   },
   "latest_ranking": [
     {
+      "opener": "ROAST",
+      "p_solve_2": 0.06797442688605185,
+      "exp_renyi_h2": 5.421484834441108,
+      "worst_bucket": 270,
+      "v_robust": 0.002916608872758547
+    },
+    {
       "opener": "TRACE",
-      "p_solve_2": 0.07347861875733892,
-      "exp_renyi_h2": 5.308627286559971,
-      "worst_bucket": 246,
-      "v_robust": 0.00977509131861927
+      "p_solve_2": 0.06329437635576889,
+      "exp_renyi_h2": 5.409329656893064,
+      "worst_bucket": 247,
+      "v_robust": -0.001617579526947882
     },
     {
       "opener": "SLATE",
-      "p_solve_2": 0.07197272022937878,
-      "exp_renyi_h2": 5.290250966682256,
-      "worst_bucket": 221,
-      "v_robust": 0.008489708629191711
-    },
-    {
-      "opener": "ROAST",
-      "p_solve_2": 0.06501633320738968,
-      "exp_renyi_h2": 5.5048329125293565,
-      "worst_bucket": 266,
-      "v_robust": -0.0010416617429625935
+      "p_solve_2": 0.0617049426849265,
+      "exp_renyi_h2": 5.3880461007667595,
+      "worst_bucket": 224,
+      "v_robust": -0.002951610524274617
     },
     {
       "opener": "TARPS",
-      "p_solve_2": 0.05460721396370474,
-      "exp_renyi_h2": 6.020215228560887,
-      "worst_bucket": 365,
-      "v_robust": -0.017635368779025898
+      "p_solve_2": 0.057962456910416384,
+      "exp_renyi_h2": 5.934342022011061,
+      "worst_bucket": 369,
+      "v_robust": -0.013249647353716358
     },
     {
       "opener": "LIGHT",
-      "p_solve_2": 0.042057842180140144,
-      "exp_renyi_h2": 6.690275070783448,
-      "worst_bucket": 533,
-      "v_robust": -0.03822545866926124
+      "p_solve_2": 0.044466208641560145,
+      "exp_renyi_h2": 6.58641790006303,
+      "worst_bucket": 545,
+      "v_robust": -0.03457080615919622
     }
   ],
-  "lexicon_size": 2315
+  "lexicon_size": 2345
 }

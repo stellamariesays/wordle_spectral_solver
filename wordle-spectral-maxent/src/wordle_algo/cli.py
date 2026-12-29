@@ -165,12 +165,24 @@ def main() -> None:
         default=["ROAST", "TRACE", "SLATE", "TARPS", "LIGHT"],
         help="Candidate opening words to rank",
     )
+    parser.add_argument(
+        "--guess",
+        type=str,
+        default=None,
+        help="Turn-1 guess played (defaults to locked_opener, e.g. ROAST)",
+    )
+    parser.add_argument(
+        "--feedback",
+        type=str,
+        default=None,
+        help="5-tile Turn-1 feedback using 0/1/2 or B/Y/G (e.g. '00102' or 'BBYBG')",
+    )
     parser.add_argument("--samples", type=int, default=64, help="Laplace posterior draws")
     parser.add_argument("--no-fetch", action="store_true", help="Skip live NYT API sync")
     args = parser.parse_args()
 
     history_path = Path(args.history)
-    if args.no_fetch and history_path.exists():
+    if (args.no_fetch or args.feedback) and history_path.exists():
         state = json.loads(history_path.read_text(encoding="utf-8"))
     else:
         state = sync_history(history_path, date.today(), lookback_days=90)
@@ -194,6 +206,23 @@ def main() -> None:
     p_next = scorer.sample_posterior_predictive(
         fit, E_hmm[-1], E_rec[-1], gamma[-1], n_samples=args.samples
     )
+
+    # Interactive Turn-2 Lookup Mode
+    if args.feedback:
+        turn1_guess = (args.guess or state.get("locked_opener") or "ROAST").upper()
+        turn2_result = scorer.solve_turn_2(turn1_guess, args.feedback, p_next, top_k=5)
+        print(
+            json.dumps(
+                {
+                    "target_puzzle": state.get("target_puzzle"),
+                    "turn_2_analysis": turn2_result,
+                },
+                indent=2,
+            )
+        )
+        return
+
+    # Standard Daily Opener Ranking & History Sync Mode
     ranking = scorer.score_openers([w.upper() for w in args.openers], p_next)
 
     if ranking:

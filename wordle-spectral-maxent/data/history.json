@@ -1,0 +1,17 @@
+{
+  "last_updated": "2026-12-29",
+  "target_puzzle": 2020,
+  "locked_opener": "ROAST",
+  "recent_anchors": [
+    { "puzzle": 2018, "date": "2026-12-28", "answer": "SLEET" },
+    { "puzzle": 2019, "date": "2026-12-29", "answer": "IMPLY" }
+  ],
+  "fitted_params": {
+    "beta_1_hmm": 1.168,
+    "beta_2_spec": 1.372,
+    "beta_3_recency": 1.219,
+    "tau_0_baseline": 1.064,
+    "tau_1_streak": 0.368,
+    "gamma_renyi": 0.012
+  }
+}

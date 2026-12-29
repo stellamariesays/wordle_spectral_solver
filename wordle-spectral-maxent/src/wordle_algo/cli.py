@@ -16,17 +16,42 @@ from .maxent_fit import JointMaxEntOptimizer
 from .spectral import SpectralGraphEngine
 
 NYT_API_TEMPLATE = "https://nytimes.com{date_str}.json"
+LEXICON_MIRROR_URL = (
+    "https://githubusercontent.com"
+)
 
 
 def load_lexicon(path: Optional[str]) -> List[str]:
-    if path and Path(path).exists():
+    """Loads local lexicon.txt or fetches and caches the full 5-letter word list."""
+    target = Path(path) if path else Path("data/lexicon.txt")
+    if target.exists():
         words = [
             line.strip().upper()
-            for line in Path(path).read_text(encoding="utf-8").splitlines()
+            for line in target.read_text(encoding="utf-8").splitlines()
             if len(line.strip()) == 5 and line.strip().isalpha()
         ]
-        if words:
+        if len(words) > 100:
             return sorted(set(words))
+
+    try:
+        req = urllib.request.Request(
+            LEXICON_MIRROR_URL,
+            headers={"User-Agent": "wordle-spectral-maxent/2.1"},
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            raw_words = [
+                line.strip().upper()
+                for line in resp.read().decode("utf-8").splitlines()
+                if len(line.strip()) == 5 and line.strip().isalpha()
+            ]
+            if len(raw_words) > 100:
+                words = sorted(set(raw_words))
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("\n".join(words) + "\n", encoding="utf-8")
+                return words
+    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError):
+        pass
+
     return [
         "ROAST", "TRACE", "SLATE", "CRANE", "TARPS", "SLEET", "IMPLY",
         "COAST", "TOAST", "BOAST", "STARE", "STALE", "SNARE", "SHARE",
@@ -79,7 +104,7 @@ def sync_history(history_path: Path, end_date: date) -> Dict[str, Any]:
     if seen_dates:
         start_date = datetime.strptime(max(seen_dates), "%Y-%m-%d").date() + timedelta(days=1)
     else:
-        start_date = end_date - timedelta(days=14)
+        start_date = end_date - timedelta(days=30)
 
     cur = start_date
     while cur <= end_date:
@@ -92,7 +117,7 @@ def sync_history(history_path: Path, end_date: date) -> Dict[str, Any]:
         cur += timedelta(days=1)
 
     anchors.sort(key=lambda x: x["puzzle"])
-    state["recent_anchors"] = anchors[-120:]  # Keep trailing 120-day rolling log
+    state["recent_anchors"] = anchors[-120:]
     if anchors:
         latest = anchors[-1]
         state["last_updated"] = latest["date"]
@@ -107,7 +132,6 @@ def build_feature_matrices(
     word_to_idx = {w: i for i, w in enumerate(words)}
     valid = [a for a in anchors if a["answer"] in word_to_idx]
 
-    # Fallback synthetic warm-start if history has fewer than 5 in-lexicon answers
     if len(valid) < 5:
         rng = np.random.default_rng(2020)
         T, N = 30, len(words)
@@ -124,16 +148,13 @@ def build_feature_matrices(
     target_idx = np.array([word_to_idx[a["answer"]] for a in valid], dtype=np.int64)
     log_emit = np.zeros((T, 2), dtype=np.float64)
 
-    # Precompute letter sets for fast vowel/consonant transition scoring
     word_vowels = [set(ch for ch in w if ch in "AEIOUY") for w in words]
 
     for t in range(T):
-        # 1. Exponential recency decay energy (90-day half-life penalty)
         for past_t in range(max(0, t - 90), t):
             dt = t - past_t
             E_rec[t, target_idx[past_t]] += 4.0 * np.exp(-dt / 30.0)
 
-        # 2. Editorial vowel-rotation energy relative to t-1 answer
         if t > 0:
             prev_word = valid[t - 1]["answer"]
             prev_vowels = set(ch for ch in prev_word if ch in "AEIOUY")
@@ -154,7 +175,12 @@ def build_feature_matrices(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Wordle Spectral-MaxEnt Solver v2.1")
-    parser.add_argument("--lexicon", type=str, default=None, help="Path to 5-letter word list")
+    parser.add_argument(
+        "--lexicon",
+        type=str,
+        default="data/lexicon.txt",
+        help="Path to 5-letter word list",
+    )
     parser.add_argument(
         "--history",
         type=str,
@@ -178,7 +204,6 @@ def main() -> None:
         state = sync_history(history_path, date.today())
 
     words = load_lexicon(args.lexicon)
-    # Ensure all recent historical answers are present in the active graph
     for entry in state.get("recent_anchors", []):
         ans = entry.get("answer", "").upper()
         if len(ans) == 5 and ans.isalpha() and ans not in words:
@@ -201,6 +226,7 @@ def main() -> None:
 
     if ranking:
         state["locked_opener"] = ranking[0]["opener"]
+    state["lexicon_size"] = len(words)
     state["fitted_params"] = {
         "beta_1_hmm": round(float(fit.theta_hat[0]), 4),
         "beta_2_spec": round(float(fit.theta_hat[1]), 4),
@@ -220,6 +246,7 @@ def main() -> None:
             {
                 "target_puzzle": state.get("target_puzzle"),
                 "last_updated": state.get("last_updated"),
+                "lexicon_size": len(words),
                 "locked_opener": state.get("locked_opener"),
                 "converged": fit.converged,
                 "fitted_params": state["fitted_params"],

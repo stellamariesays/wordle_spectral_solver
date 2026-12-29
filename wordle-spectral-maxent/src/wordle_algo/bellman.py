@@ -117,3 +117,113 @@ class LaplaceBellmanScorer:
 
         results.sort(key=lambda r: r["v_robust"], reverse=True)
         return results
+
+    @staticmethod
+    def parse_feedback_string(fb: str) -> int:
+        """
+        Converts a 5-character feedback string into a base-3 code.
+        Accepts digits ('0', '1', '2') or letters ('B'/'X' = gray, 'Y' = yellow, 'G' = green).
+        """
+        mapping = {"0": 0, "B": 0, "X": 0, "1": 1, "Y": 1, "2": 2, "G": 2}
+        cleaned = fb.strip().upper()
+        if len(cleaned) != 5 or any(ch not in mapping for ch in cleaned):
+            raise ValueError(
+                f"Invalid feedback '{fb}'. Use 5 chars from 0/1/2 or B/Y/G (e.g. '00102' or 'BBYBG')."
+            )
+        vals = [mapping[ch] for ch in cleaned]
+        return vals[0] * 81 + vals[1] * 27 + vals[2] * 9 + vals[3] * 3 + vals[4]
+
+    def solve_turn_2(
+        self,
+        guess: str,
+        feedback: str,
+        posterior: np.ndarray,
+        top_k: int = 5,
+    ) -> Dict[str, object]:
+        """
+        Filters the posterior by the observed Turn-1 feedback pattern and ranks
+        all valid Turn-2 guesses (including non-candidate splitter words) by
+        Rényi-penalized expected remaining entropy and direct solve probability.
+        """
+        guess = guess.strip().upper()
+        target_code = self.parse_feedback_string(feedback)
+        codes = self._feedback_codes(guess)
+
+        in_bucket = np.where((codes == target_code) & (posterior > 1e-12))[0]
+        if len(in_bucket) == 0:
+            return {
+                "guess": guess,
+                "feedback": feedback.upper(),
+                "remaining_count": 0,
+                "survivors": [],
+                "recommended_turn_2": [],
+            }
+
+        p_sub = posterior[in_bucket]
+        p_sub = p_sub / np.sum(p_sub)
+
+        # Sort surviving answers by posterior probability
+        order = np.argsort(p_sub)[::-1]
+        survivors = [
+            {"word": self.words[in_bucket[idx]], "prob": round(float(p_sub[idx]), 4)}
+            for idx in order[:15]
+        ]
+
+        # If 1 or 2 words remain, the highest-posterior survivor is strictly optimal
+        if len(in_bucket) <= 2:
+            recs = [
+                {
+                    "next_guess": item["word"],
+                    "p_solve_now": item["prob"],
+                    "exp_remaining_h2": 0.0,
+                    "score": item["prob"],
+                }
+                for item in survivors
+            ]
+            return {
+                "guess": guess,
+                "feedback": feedback.upper(),
+                "remaining_count": int(len(in_bucket)),
+                "survivors": survivors,
+                "recommended_turn_2": recs,
+            }
+
+        # Evaluate every word in the lexicon as a potential Turn-2 splitter/solver
+        in_bucket_set = set(in_bucket.tolist())
+        scored_g2: List[Dict[str, float]] = []
+
+        for g2_idx, g2 in enumerate(self.words):
+            g2_codes = self._feedback_codes(g2)[in_bucket]
+            p_solve_now = float(p_sub[np.where(in_bucket == g2_idx)[0][0]]) if g2_idx in in_bucket_set else 0.0
+            exp_h2 = 0.0
+
+            for b in np.unique(g2_codes):
+                if b == 242:
+                    continue
+                mask = g2_codes == b
+                p_b = float(np.sum(p_sub[mask]))
+                if p_b <= 0.0:
+                    continue
+                p_cond = p_sub[mask] / p_b
+                h2 = -math.log2(max(float(np.sum(p_cond ** 2)), 1e-12))
+                exp_h2 += p_b * h2
+
+            # Balance immediate Turn-2 solve chance against Turn-3 trap collision entropy
+            score = p_solve_now - self.gamma_renyi * exp_h2
+            scored_g2.append(
+                {
+                    "next_guess": g2,
+                    "p_solve_now": round(p_solve_now, 4),
+                    "exp_remaining_h2": round(exp_h2, 4),
+                    "score": round(score, 4),
+                }
+            )
+
+        scored_g2.sort(key=lambda r: r["score"], reverse=True)
+        return {
+            "guess": guess,
+            "feedback": feedback.upper(),
+            "remaining_count": int(len(in_bucket)),
+            "survivors": survivors,
+            "recommended_turn_2": scored_g2[:top_k],
+        }

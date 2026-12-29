@@ -1,23 +1,43 @@
-name: Verify and Run Wordle Solver
+name: Daily NYT Sync & Solver Update
+
 on:
+  schedule:
+    # Runs daily at 08:15 UTC (1:15 AM MST) after new NYT puzzle rolls over
+    - cron: "15 8 * * *"
   push:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  solve:
+  update-solver:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dependencies and run tests
+
+      - name: Install package and run tests
         run: |
           cd wordle-spectral-maxent
           pip install -e . pytest
           pytest -v
-      - name: Run Solver for #2020
+
+      - name: Sync NYT answer log and refit MaxEnt model
         run: |
           cd wordle-spectral-maxent
-          wordle-solve --openers ROAST TRACE SLATE TARPS LIGHT
+          wordle-solve --history data/history.json --openers ROAST TRACE SLATE TARPS LIGHT
+
+      - name: Commit updated history.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add wordle-spectral-maxent/data/history.json
+          git diff --cached --quiet || git commit -m "chore: sync NYT Wordle history and refit MaxEnt weights"
+          git push

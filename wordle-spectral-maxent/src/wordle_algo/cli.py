@@ -4,7 +4,7 @@ import argparse
 import json
 import urllib.error
 import urllib.request
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -61,8 +61,10 @@ def fetch_nyt_puzzle(target_date: date) -> Optional[Dict[str, Any]]:
         return None
     return None
 
-def sync_history(history_path: Path, end_date: date) -> Dict[str, Any]:
-    """Loads history.json and backfills any new NYT answers up to end_date."""
+def sync_history(
+    history_path: Path, end_date: date, lookback_days: int = 90
+) -> Dict[str, Any]:
+    """Loads history.json and backfills any missing NYT answers over the trailing 90 days."""
     if history_path.exists():
         state = json.loads(history_path.read_text(encoding="utf-8"))
     else:
@@ -77,11 +79,7 @@ def sync_history(history_path: Path, end_date: date) -> Dict[str, Any]:
     anchors: List[Dict[str, Any]] = state.get("recent_anchors", [])
     seen_dates = {entry["date"] for entry in anchors if "date" in entry}
 
-    if seen_dates:
-        start_date = datetime.strptime(max(seen_dates), "%Y-%m-%d").date() + timedelta(days=1)
-    else:
-        start_date = end_date - timedelta(days=30)
-
+    start_date = end_date - timedelta(days=lookback_days)
     cur = start_date
     while cur <= end_date:
         iso = cur.isoformat()
@@ -175,7 +173,7 @@ def main() -> None:
     if args.no_fetch and history_path.exists():
         state = json.loads(history_path.read_text(encoding="utf-8"))
     else:
-        state = sync_history(history_path, date.today())
+        state = sync_history(history_path, date.today(), lookback_days=90)
 
     words = load_lexicon(args.lexicon)
     for entry in state.get("recent_anchors", []):
@@ -220,6 +218,7 @@ def main() -> None:
             {
                 "target_puzzle": state.get("target_puzzle"),
                 "last_updated": state.get("last_updated"),
+                "anchors_loaded": len(state.get("recent_anchors", [])),
                 "lexicon_size": len(words),
                 "locked_opener": state.get("locked_opener"),
                 "converged": fit.converged,

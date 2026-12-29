@@ -16,55 +16,55 @@
   ],
   "fitted_params": {
     "beta_1_hmm": 0.0,
-    "beta_2_spec": 0.0,
-    "beta_3_recency": 0.1699,
+    "beta_2_spec": 0.0638,
+    "beta_3_recency": 0.0149,
     "tau_0_baseline": 0.05,
     "tau_1_streak": 0.05,
     "gamma_renyi": 0.012,
     "laplace_se": [
-      22.9124,
-      295.2353,
-      1.2305,
-      840.9816,
-      452.8378
+      0.455,
+      0.2427,
+      0.3679,
+      10.0,
+      10.0
     ]
   },
   "latest_ranking": [
     {
       "opener": "TRACE",
-      "p_solve_2": 0.7569942745029924,
-      "exp_renyi_h2": 0.7471053533330324,
-      "worst_bucket": 6,
-      "v_robust": 0.748029010262996
-    },
-    {
-      "opener": "TARPS",
-      "p_solve_2": 0.7106525987251631,
-      "exp_renyi_h2": 0.8565895156696597,
-      "worst_bucket": 4,
-      "v_robust": 0.7003735245371272
-    },
-    {
-      "opener": "ROAST",
-      "p_solve_2": 0.6844455126103428,
-      "exp_renyi_h2": 0.9452578519367687,
-      "worst_bucket": 5,
-      "v_robust": 0.6731024183871016
+      "p_solve_2": 0.07347861875733892,
+      "exp_renyi_h2": 5.308627286559971,
+      "worst_bucket": 246,
+      "v_robust": 0.00977509131861927
     },
     {
       "opener": "SLATE",
-      "p_solve_2": 0.6729663042563085,
-      "exp_renyi_h2": 0.9840609406499145,
-      "worst_bucket": 5,
-      "v_robust": 0.6611575729685095
+      "p_solve_2": 0.07197272022937878,
+      "exp_renyi_h2": 5.290250966682256,
+      "worst_bucket": 221,
+      "v_robust": 0.008489708629191711
+    },
+    {
+      "opener": "ROAST",
+      "p_solve_2": 0.06501633320738968,
+      "exp_renyi_h2": 5.5048329125293565,
+      "worst_bucket": 266,
+      "v_robust": -0.0010416617429625935
+    },
+    {
+      "opener": "TARPS",
+      "p_solve_2": 0.05460721396370474,
+      "exp_renyi_h2": 6.020215228560887,
+      "worst_bucket": 365,
+      "v_robust": -0.017635368779025898
     },
     {
       "opener": "LIGHT",
-      "p_solve_2": 0.5591904894713207,
-      "exp_renyi_h2": 1.3985530530616328,
-      "worst_bucket": 6,
-      "v_robust": 0.542407852834581
+      "p_solve_2": 0.042057842180140144,
+      "exp_renyi_h2": 6.690275070783448,
+      "worst_bucket": 533,
+      "v_robust": -0.03822545866926124
     }
   ],
-  "lexicon_size": 28
+  "lexicon_size": 2315
 }

@@ -19,7 +19,7 @@ NYT_HOST = "www." + "nytimes" + ".com"
 NYT_API_TEMPLATE = f"https://{NYT_HOST}/svc/wordle/v2/{{date_str}}.json"
 
 def load_lexicon(path: Optional[str]) -> List[str]:
-    """Loads local lexicon.txt or fetches and caches the full 5-letter word list."""
+    """Loads 5-letter words from local lexicon.txt or falls back to seed vocabulary."""
     target = Path(path) if path else Path("data/lexicon.txt")
     if target.exists():
         words = [
@@ -27,27 +27,8 @@ def load_lexicon(path: Optional[str]) -> List[str]:
             for line in target.read_text(encoding="utf-8").splitlines()
             if len(line.strip()) == 5 and line.strip().isalpha()
         ]
-        if len(words) > 100:
+        if len(words) > 20:
             return sorted(set(words))
-
-    try:
-        req = urllib.request.Request(
-            LEXICON_MIRROR_URL,
-            headers={"User-Agent": "wordle-spectral-maxent/2.1"},
-        )
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            raw_words = [
-                line.strip().upper()
-                for line in resp.read().decode("utf-8").splitlines()
-                if len(line.strip()) == 5 and line.strip().isalpha()
-            ]
-            if len(raw_words) > 100:
-                words = sorted(set(raw_words))
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_text("\n".join(words) + "\n", encoding="utf-8")
-                return words
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError):
-        pass
 
     return [
         "ROAST", "TRACE", "SLATE", "CRANE", "TARPS", "SLEET", "IMPLY",
@@ -55,7 +36,6 @@ def load_lexicon(path: Optional[str]) -> List[str]:
         "LIGHT", "NIGHT", "MIGHT", "SIGHT", "FIGHT", "RIGHT", "TIGHT",
         "ABOUT", "STUNT", "CHESS", "GLASS", "AUDIO", "ADIEU", "ARISE",
     ]
-
 
 def fetch_nyt_puzzle(target_date: date) -> Optional[Dict[str, Any]]:
     """Fetches a single day's official NYT Wordle metadata JSON."""
@@ -80,7 +60,6 @@ def fetch_nyt_puzzle(target_date: date) -> Optional[Dict[str, Any]]:
     except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError):
         return None
     return None
-
 
 def sync_history(history_path: Path, end_date: date) -> Dict[str, Any]:
     """Loads history.json and backfills any new NYT answers up to end_date."""
@@ -120,7 +99,6 @@ def sync_history(history_path: Path, end_date: date) -> Dict[str, Any]:
         state["last_updated"] = latest["date"]
         state["target_puzzle"] = int(latest["puzzle"]) + 1
     return state
-
 
 def build_feature_matrices(
     words: List[str], anchors: List[Dict[str, Any]]
@@ -168,7 +146,6 @@ def build_feature_matrices(
     decoder = EditorialHMMDecoder()
     gamma = decoder.decode_posteriors(log_emit)
     return E_hmm, E_rec, gamma, target_idx
-
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Wordle Spectral-MaxEnt Solver v2.1")
@@ -252,7 +229,6 @@ def main() -> None:
             indent=2,
         )
     )
-
 
 if __name__ == "__main__":
     main()

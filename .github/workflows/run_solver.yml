@@ -1,0 +1,23 @@
+name: Verify and Run Wordle Solver
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies and run tests
+        run: |
+          cd wordle-spectral-maxent
+          pip install -e . pytest
+          pytest -v
+      - name: Run Solver for #2020
+        run: |
+          cd wordle-spectral-maxent
+          wordle-solve --openers ROAST TRACE SLATE TARPS LIGHT

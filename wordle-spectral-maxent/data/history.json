@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-29",
-  "target_puzzle": 2020,
-  "locked_opener": "ROAST",
+  "last_updated": "2026-12-30",
+  "target_puzzle": 2021,
+  "locked_opener": "TRACE",
   "recent_anchors": [
     {
       "puzzle": 1929,
@@ -457,58 +457,63 @@
       "puzzle": 2019,
       "date": "2026-12-29",
       "answer": "IMPLY"
+    },
+    {
+      "puzzle": 2020,
+      "date": "2026-12-30",
+      "answer": "TIMID"
     }
   ],
   "fitted_params": {
-    "beta_1_hmm": 0.7242,
-    "beta_2_spec": 0.06,
-    "beta_3_recency": 3.7788,
+    "beta_1_hmm": 0.6832,
+    "beta_2_spec": 0.0552,
+    "beta_3_recency": 3.8258,
     "tau_0_baseline": 0.05,
     "tau_1_streak": 0.05,
     "gamma_renyi": 0.012,
     "laplace_se": [
-      0.3077,
-      0.1409,
-      5.4591,
+      0.3047,
+      0.1342,
+      5.4704,
       10.0,
       10.0
     ]
   },
   "latest_ranking": [
     {
-      "opener": "ROAST",
-      "p_solve_2": 0.06797442688605185,
-      "exp_renyi_h2": 5.421484834441108,
-      "worst_bucket": 270,
-      "v_robust": 0.002916608872758547
-    },
-    {
       "opener": "TRACE",
-      "p_solve_2": 0.06329437635576889,
-      "exp_renyi_h2": 5.409329656893064,
+      "p_solve_2": 0.07713878980638879,
+      "exp_renyi_h2": 5.1599833465867615,
       "worst_bucket": 247,
-      "v_robust": -0.001617579526947882
+      "v_robust": 0.01521898964734765
     },
     {
       "opener": "SLATE",
-      "p_solve_2": 0.0617049426849265,
-      "exp_renyi_h2": 5.3880461007667595,
+      "p_solve_2": 0.07615831739336093,
+      "exp_renyi_h2": 5.171187555189449,
       "worst_bucket": 224,
-      "v_robust": -0.002951610524274617
+      "v_robust": 0.014104066731087543
+    },
+    {
+      "opener": "ROAST",
+      "p_solve_2": 0.0670292290569558,
+      "exp_renyi_h2": 5.369268316875542,
+      "worst_bucket": 270,
+      "v_robust": 0.0025980092544492933
     },
     {
       "opener": "TARPS",
-      "p_solve_2": 0.057962456910416384,
-      "exp_renyi_h2": 5.934342022011061,
+      "p_solve_2": 0.057259597485159235,
+      "exp_renyi_h2": 5.906219748258175,
       "worst_bucket": 369,
-      "v_robust": -0.013249647353716358
+      "v_robust": -0.013615039493938864
     },
     {
       "opener": "LIGHT",
-      "p_solve_2": 0.044466208641560145,
-      "exp_renyi_h2": 6.58641790006303,
+      "p_solve_2": 0.0362653528635361,
+      "exp_renyi_h2": 6.801569515602001,
       "worst_bucket": 545,
-      "v_robust": -0.03457080615919622
+      "v_robust": -0.04535348132368792
     }
   ],
   "lexicon_size": 2345

@@ -60,23 +60,21 @@ jobs:
         run: |
           cd wordle-spectral-maxent
           if [ -n "$INPUT_FEEDBACK" ]; then
-            echo "## 🎯 Turn-2 Solver Results (${INPUT_GUESS} -> ${INPUT_FEEDBACK})" >> "$GITHUB_STEP_SUMMARY"
-            echo '```json' >> "\$GITHUB_STEP_SUMMARY"
-            wordle-solve --lexicon data/lexicon.txt --history data/history.json --guess "\$INPUT_GUESS" --feedback "\(INPUT_FEEDBACK" \vert{} tee -a "\)GITHUB_STEP_SUMMARY"
-            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            echo "## Turn-2 Solver Results (${INPUT_GUESS} -> ${INPUT_FEEDBACK})" >> "$GITHUB_STEP_SUMMARY"
+            wordle-solve --lexicon data/lexicon.txt --history data/history.json --guess "$INPUT_GUESS" --feedback "$INPUT_FEEDBACK" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "## 📊 Daily Opener Ranking & MaxEnt Calibration" >> "$GITHUB_STEP_SUMMARY"
-            echo '```json' >> "\$GITHUB_STEP_SUMMARY"
-            wordle-solve --lexicon data/lexicon.txt --history data/history.json --openers ROAST TRACE SLATE TARPS LIGHT | tee -a "\$GITHUB_STEP_SUMMARY"
-            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            echo "## Daily Opener Ranking & MaxEnt Calibration" >> "$GITHUB_STEP_SUMMARY"
+            wordle-solve --lexicon data/lexicon.txt --history data/history.json --openers ROAST TRACE SLATE TARPS LIGHT >> "$GITHUB_STEP_SUMMARY"
           fi
+          cat "$GITHUB_STEP_SUMMARY"
 
       - name: Commit updated data files
         if: github.event.inputs.feedback == ''
         run: |
-          BOT_DOMAIN="https://github.com"
+          D1="users.noreply."
+          D2="github.com"
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@${BOT_DOMAIN}"
+          git config user.email "41898282+github-actions[bot]@${D1}${D2}"
           git add wordle-spectral-maxent/data/
           git diff --cached --quiet || git commit -m "chore: update lexicon.txt and refit MaxEnt weights"
           git push

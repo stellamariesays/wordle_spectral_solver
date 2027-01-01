@@ -207,9 +207,9 @@ def main() -> None:
         fit, E_hmm[-1], E_rec[-1], gamma[-1], n_samples=args.samples
     )
 
-    # Interactive Turn-2 Lookup Mode
+# Interactive Turn-2 Lookup Mode
     if args.feedback:
-        turn1_guess = (args.guess or state.get("locked_opener") or "ROAST").upper()
+        turn1_guess = (args.guess or state.get("locked_opener") or "TRACE").strip().upper()
         turn2_result = scorer.solve_turn_2(turn1_guess, args.feedback, p_next, top_k=5)
         print(
             json.dumps(
@@ -223,7 +223,7 @@ def main() -> None:
         return
 
     # Standard Daily Opener Ranking & History Sync Mode
-    ranking = scorer.score_openers([w.upper() for w in args.openers], p_next)
+    ranking = scorer.score_openers([w.strip().upper() for w in args.openers], p_next)
 
     if ranking:
         state["locked_opener"] = ranking[0]["opener"]
@@ -234,7 +234,7 @@ def main() -> None:
         "beta_3_recency": round(float(fit.theta_hat[2]), 4),
         "tau_0_baseline": round(float(fit.theta_hat[3]), 4),
         "tau_1_streak": round(float(fit.theta_hat[4]), 4),
-        "gamma_renyi": 0.012,
+        "gamma_renyi": scorer.gamma_renyi,
         "laplace_se": np.round(fit.std_errors, 4).tolist(),
     }
     state["latest_ranking"] = ranking
@@ -257,6 +257,7 @@ def main() -> None:
             indent=2,
         )
     )
+
 
 if __name__ == "__main__":
     main()

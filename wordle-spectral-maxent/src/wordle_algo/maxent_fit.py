@@ -32,6 +32,9 @@ class JointMaxEntOptimizer:
         (0.05, 3.0),   # tau1: Editorial streak diffusion radius (Z_t = 1)
     ]
 
+    THETA_PRIOR = np.array([0.8, 0.5, 1.0, 0.8, 0.35], dtype=np.float64)
+    PRIOR_PREC = np.array([0.05, 0.05, 0.05, 0.5, 0.5], dtype=np.float64)
+
     def __init__(self, spectrum: SpectralGraphEngine):
         self.spectrum = spectrum
 
@@ -71,9 +74,9 @@ class JointMaxEntOptimizer:
             grad[3] += g0 * dL_dtau_t
             grad[4] += g1 * dL_dtau_t
 
-        reg_strength = 0.01
-        total_nll += 0.5 * reg_strength * np.sum(theta ** 2)
-        grad += reg_strength * theta
+        delta = theta - self.THETA_PRIOR
+        total_nll += 0.5 * float(np.sum(self.PRIOR_PREC * (delta ** 2)))
+        grad += self.PRIOR_PREC * delta
         return float(total_nll), grad
 
     def fit_with_laplace(
@@ -85,7 +88,7 @@ class JointMaxEntOptimizer:
         theta_init: Optional[np.ndarray] = None,
     ) -> JointFitResult:
         if theta_init is None:
-            theta_init = np.array([1.0, 1.0, 1.0, 1.0, 0.4], dtype=np.float64)
+            theta_init = self.THETA_PRIOR.copy()
 
         res = minimize(
             fun=self.nll_and_grad,
@@ -124,11 +127,20 @@ class JointMaxEntOptimizer:
         eps: float = 1e-5,
     ) -> np.ndarray:
         d = len(theta)
+        lows = np.array([b[0] for b in self.BOUNDS], dtype=np.float64)
+        highs = np.array([b[1] for b in self.BOUNDS], dtype=np.float64)
         H = np.zeros((d, d), dtype=np.float64)
+
         for j in range(d):
-            step = np.zeros(d)
-            step[j] = eps
-            _, g_plus = self.nll_and_grad(theta + step, E_hmm, E_rec, gamma, target_idx)
-            _, g_minus = self.nll_and_grad(theta - step, E_hmm, E_rec, gamma, target_idx)
-            H[:, j] = (g_plus - g_minus) / (2.0 * eps)
+            theta_plus = theta.copy()
+            theta_minus = theta.copy()
+            theta_plus[j] = min(highs[j], theta[j] + eps)
+            theta_minus[j] = max(lows[j], theta[j] - eps)
+            width = theta_plus[j] - theta_minus[j]
+            if width <= 0.0:
+                continue
+            _, g_plus = self.nll_and_grad(theta_plus, E_hmm, E_rec, gamma, target_idx)
+            _, g_minus = self.nll_and_grad(theta_minus, E_hmm, E_rec, gamma, target_idx)
+            H[:, j] = (g_plus - g_minus) / width
+
         return 0.5 * (H + H.T)

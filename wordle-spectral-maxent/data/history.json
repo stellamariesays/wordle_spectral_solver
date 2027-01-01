@@ -480,7 +480,7 @@
     "beta_3_recency": 2.7269,
     "tau_0_baseline": 0.8,
     "tau_1_streak": 0.35,
-    "gamma_renyi": 0.012,
+    "gamma_renyi": 0.003,
     "laplace_se": [
       0.297,
       0.125,
